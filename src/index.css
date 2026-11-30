@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap");
 
 @theme {
-  --font-brand: "Cairo", sans-serif;
+  --font-brand: "Zain", sans-serif;
 }
 
 @layer base {
