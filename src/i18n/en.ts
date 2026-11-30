@@ -49,6 +49,7 @@ const en = {
     startsOn: 'Your journey starts on {{day}}.',
     makingUp: 'You are making up {{debt}}, starting {{day}}.',
     soFar: 'So far',
+    goal: 'Goal: {{goal}} of each',
     last: 'Last recorded: {{prayer}} × {{quantity}} on {{when}}.',
     empty: 'You have not recorded a prayer yet.',
     todayCount: '{{count}} today',

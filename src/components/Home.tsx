@@ -8,6 +8,7 @@ import {
   DEBT_UNITS,
   PRAYERS,
   addDays,
+  debtDays,
   formatDay,
   formatRecordedAt,
   journeyDay,
@@ -457,6 +458,7 @@ function Tracker({
   const dayNumber = journeyDay(debt.started_on, today)
   const todayTotals = totalsForDay(logs, today)
   const startedLabel = formatDay(debt.started_on, locale)
+  const goal = debtDays(debt)
 
   return (
     <div className="mt-8">
@@ -490,15 +492,24 @@ function Tracker({
           {t('change.action')}
         </button>
       )}
-      <h2 className="mt-6 text-sm text-slate-400">{t('tracker.soFar')}</h2>
-      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <div className="mt-6 flex items-baseline justify-between gap-3">
+        <h2 className="text-sm text-slate-400">{t('tracker.soFar')}</h2>
+        <p className="text-sm text-slate-400">
+          {t('tracker.goal', { goal: goal.toLocaleString(locale) })}
+        </p>
+      </div>
+      <ul className="mt-2 grid grid-cols-5 gap-1.5 sm:gap-2">
         {PRAYERS.map((prayer) => (
           <li
             key={prayer.id}
-            className="rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center"
+            className="min-w-0 rounded-2xl border border-white/10 bg-white/5 px-1 py-3 text-center sm:px-3"
           >
-            <p className="text-2xl text-white">{totals[prayer.id]}</p>
-            <p className="text-xs text-slate-400">{t(`prayers.${prayer.id}`)}</p>
+            <p className="truncate text-xl tabular-nums text-white sm:text-2xl">
+              {totals[prayer.id].toLocaleString(locale)}
+            </p>
+            <p className="mt-0.5 truncate text-[11px] text-slate-400 sm:text-xs">
+              {t(`prayers.${prayer.id}`)}
+            </p>
           </li>
         ))}
       </ul>

@@ -28,6 +28,13 @@ export type PrayerLog = {
   created_at: string
 }
 
+const DAYS_PER_UNIT: Record<DebtUnit, number> = { day: 1, month: 30, year: 365 }
+
+/** Total days of prayers owed — also the number of each prayer to make up. */
+export function debtDays(debt: Pick<PrayerDebt, 'debt_amount' | 'debt_unit'>) {
+  return debt.debt_amount * DAYS_PER_UNIT[debt.debt_unit]
+}
+
 export function localDateISO(date = new Date()) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')

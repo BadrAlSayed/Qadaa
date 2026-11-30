@@ -47,6 +47,7 @@ const ar = {
     startsOn: 'تبدأ رحلتك في {{day}}.',
     makingUp: 'أنت تقضي {{debt}}، بدءاً من {{day}}.',
     soFar: 'حتى الآن',
+    goal: 'الهدف: {{goal}} من كل صلاة',
     last: 'آخر تسجيل: {{prayer}} × {{quantity}} في {{when}}.',
     empty: 'لم تسجّل أي صلاة بعد.',
     todayCount: '{{count}} اليوم',
