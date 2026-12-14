@@ -8,7 +8,9 @@ import {
   DEBT_UNITS,
   PRAYERS,
   addDays,
+  behindByPrayer,
   debtDays,
+  expectedPerPrayer,
   formatDay,
   formatRecordedAt,
   journeyDay,
@@ -396,7 +398,7 @@ function ConfirmDebtChange({
         <p className="mt-2 text-sm text-slate-300">
           {t('change.confirmDebt', {
             debt: t(`units.${unit}`, { count: amount }),
-            day: formatDay(startedOn, locale),
+            day: formatDay(startedOn, locale, { withYear: true }),
           })}
         </p>
         <p className="mt-2 text-sm text-slate-300">
@@ -457,8 +459,11 @@ function Tracker({
   const locale = dateLocale(i18n.language)
   const dayNumber = journeyDay(debt.started_on, today)
   const todayTotals = totalsForDay(logs, today)
-  const startedLabel = formatDay(debt.started_on, locale)
+  const startedLabel = formatDay(debt.started_on, locale, { withYear: true })
   const goal = debtDays(debt)
+  const expected = expectedPerPrayer(dayNumber, goal)
+  const behind = behindByPrayer(totals, expected)
+  const totalBehind = PRAYERS.reduce((sum, prayer) => sum + behind[prayer.id], 0)
 
   return (
     <div className="mt-8">
@@ -514,6 +519,14 @@ function Tracker({
         ))}
       </ul>
 
+      {dayNumber >= 1 && (
+        <BehindSummary
+          behind={behind}
+          totalBehind={totalBehind}
+          locale={locale}
+        />
+      )}
+
       <p className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
         {latest
           ? t('tracker.last', {
@@ -556,6 +569,49 @@ function Tracker({
       ) : (
         <PastWeek logs={logs} onAdd={onAdd} />
       )}
+    </div>
+  )
+}
+
+function BehindSummary({
+  behind,
+  totalBehind,
+  locale,
+}: {
+  behind: Record<PrayerName, number>
+  totalBehind: number
+  locale: string
+}) {
+  const { t } = useTranslation()
+
+  if (totalBehind === 0) {
+    return (
+      <p className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+        {t('tracker.onTrack')}
+      </p>
+    )
+  }
+
+  return (
+    <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
+      <p className="text-amber-200">
+        {t('tracker.behind', { count: totalBehind, total: totalBehind.toLocaleString(locale) })}
+      </p>
+      <ul className="mt-2 flex gap-1">
+        {PRAYERS.filter((prayer) => behind[prayer.id] > 0).map((prayer) => (
+          <li
+            key={prayer.id}
+            className="min-w-0 flex-1 rounded-xl bg-white/5 px-1 py-1.5 text-center"
+          >
+            <p className="truncate text-sm tabular-nums text-amber-200">
+              {behind[prayer.id].toLocaleString(locale)}
+            </p>
+            <p className="truncate text-[11px] text-slate-400 sm:text-xs">
+              {t(`prayers.${prayer.id}`)}
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

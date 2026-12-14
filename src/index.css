@@ -8,4 +8,13 @@
   html {
     @apply bg-slate-950 text-slate-300 scheme-dark;
   }
+
+  /* Hide scrollbars everywhere while keeping scrolling working. */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }

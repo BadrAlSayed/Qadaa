@@ -35,6 +35,21 @@ export function debtDays(debt: Pick<PrayerDebt, 'debt_amount' | 'debt_unit'>) {
   return debt.debt_amount * DAYS_PER_UNIT[debt.debt_unit]
 }
 
+/**
+ * How many of each prayer should be made up by now: one per finished day (today is not
+ * counted until it ends), capped at the goal.
+ */
+export function expectedPerPrayer(dayNumber: number, goal: number) {
+  return Math.min(Math.max(dayNumber - 1, 0), goal)
+}
+
+/** How many of each prayer are missing against what is expected by now. */
+export function behindByPrayer(totals: Record<PrayerName, number>, expected: number) {
+  return Object.fromEntries(
+    PRAYERS.map((prayer) => [prayer.id, Math.max(expected - totals[prayer.id], 0)]),
+  ) as Record<PrayerName, number>
+}
+
 export function localDateISO(date = new Date()) {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -58,11 +73,12 @@ export function journeyDay(startedOn: string, today = localDateISO()) {
   return Math.floor((current - start) / 86_400_000) + 1
 }
 
-export function formatDay(isoDate: string, locale = 'en') {
+export function formatDay(isoDate: string, locale = 'en', { withYear = false } = {}) {
   return new Date(`${isoDate}T00:00:00`).toLocaleDateString(locale, {
     weekday: 'long',
     month: 'short',
     day: 'numeric',
+    ...(withYear && { year: 'numeric' }),
   })
 }
 
