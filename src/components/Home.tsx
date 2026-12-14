@@ -396,7 +396,7 @@ function ConfirmDebtChange({
         <p className="mt-2 text-sm text-slate-300">
           {t('change.confirmDebt', {
             debt: t(`units.${unit}`, { count: amount }),
-            day: formatDay(startedOn, locale),
+            day: formatDay(startedOn, locale, { withYear: true }),
           })}
         </p>
         <p className="mt-2 text-sm text-slate-300">
@@ -457,7 +457,7 @@ function Tracker({
   const locale = dateLocale(i18n.language)
   const dayNumber = journeyDay(debt.started_on, today)
   const todayTotals = totalsForDay(logs, today)
-  const startedLabel = formatDay(debt.started_on, locale)
+  const startedLabel = formatDay(debt.started_on, locale, { withYear: true })
   const goal = debtDays(debt)
 
   return (

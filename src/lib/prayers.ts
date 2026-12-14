@@ -58,11 +58,12 @@ export function journeyDay(startedOn: string, today = localDateISO()) {
   return Math.floor((current - start) / 86_400_000) + 1
 }
 
-export function formatDay(isoDate: string, locale = 'en') {
+export function formatDay(isoDate: string, locale = 'en', { withYear = false } = {}) {
   return new Date(`${isoDate}T00:00:00`).toLocaleDateString(locale, {
     weekday: 'long',
     month: 'short',
     day: 'numeric',
+    ...(withYear && { year: 'numeric' }),
   })
 }
 
