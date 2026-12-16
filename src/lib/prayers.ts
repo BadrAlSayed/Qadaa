@@ -43,10 +43,22 @@ export function expectedPerPrayer(dayNumber: number, goal: number) {
   return Math.min(Math.max(dayNumber - 1, 0), goal)
 }
 
-/** How many of each prayer are missing against what is expected by now. */
-export function behindByPrayer(totals: Record<PrayerName, number>, expected: number) {
+/**
+ * How many of each prayer are missing against what is expected by now. The first prayer of
+ * each kind recorded for today covers today's own share, so it does not lower the count;
+ * anything beyond that counts as catching up.
+ */
+export function behindByPrayer(
+  totals: Record<PrayerName, number>,
+  todayTotals: Record<PrayerName, number>,
+  expected: number,
+  goal: number,
+) {
   return Object.fromEntries(
-    PRAYERS.map((prayer) => [prayer.id, Math.max(expected - totals[prayer.id], 0)]),
+    PRAYERS.map((prayer) => {
+      const target = Math.min(expected + Math.min(todayTotals[prayer.id], 1), goal)
+      return [prayer.id, Math.max(target - totals[prayer.id], 0)]
+    }),
   ) as Record<PrayerName, number>
 }
 

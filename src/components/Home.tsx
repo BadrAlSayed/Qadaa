@@ -462,7 +462,7 @@ function Tracker({
   const startedLabel = formatDay(debt.started_on, locale, { withYear: true })
   const goal = debtDays(debt)
   const expected = expectedPerPrayer(dayNumber, goal)
-  const behind = behindByPrayer(totals, expected)
+  const behind = behindByPrayer(totals, todayTotals, expected, goal)
   const totalBehind = PRAYERS.reduce((sum, prayer) => sum + behind[prayer.id], 0)
 
   return (
